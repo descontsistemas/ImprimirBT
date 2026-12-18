@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:id="@+id/tvInfo"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="15sp" android:paddingBottom="12dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Impresora Bluetooth" android:textStyle="bold" />
+        <Spinner android:id="@+id/spImpresora"
+            android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btActualizar"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="Actualizar lista" />
+            <Button android:id="@+id/btEmparejar"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="Emparejar" />
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="Ancho del papel" android:textStyle="bold" />
+        <Spinner android:id="@+id/spAncho"
+            android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Copias: " />
+            <EditText android:id="@+id/etCopias"
+                android:layout_width="64dp" android:layout_height="wrap_content"
+                android:inputType="number" android:text="1" />
+            <CheckBox android:id="@+id/cbCortar"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:text="Cortar papel al final" />
+        </LinearLayout>
+
+        <Button android:id="@+id/btImprimir"
+            android:layout_width="match_parent" android:layout_height="64dp"
+            android:layout_marginTop="12dp" android:text="Imprimir" android:textSize="18sp" />
+
+        <TextView android:id="@+id/tvEstado"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="8dp" android:paddingBottom="8dp" />
+
+        <ImageView android:id="@+id/ivVista"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:adjustViewBounds="true" android:background="#DDDDDD"
+            android:padding="4dp" android:contentDescription="Vista previa" />
+    </LinearLayout>
+</ScrollView>
