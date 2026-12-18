@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,8 +20,17 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - name: Compilar
-        run: gradle assembleDebug --no-daemon
+        run: |
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ImprimirBluetooth.apk
       - uses: actions/upload-artifact@v4
         with:
           name: ImprimirBluetooth-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ImprimirBluetooth.apk
+      - name: Publicar descarga directa
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Imprimir Bluetooth 1.0.${{ github.run_number }}
+          files: ImprimirBluetooth.apk
+          make_latest: true
